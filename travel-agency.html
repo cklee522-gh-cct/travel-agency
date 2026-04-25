@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanderlust Travels - Your Dream Journey Awaits</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1a365d',
+                        secondary: '#2c5282',
+                        accent: '#ed8936',
+                        'accent-hover': '#dd6b20',
+                        light: '#f7fafc',
+                        dark: '#1a202c',
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .hero-bg {
+            background: linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(0,0,0,0.5)),
+                        url('https://images.unsplash.com/photo-1488085061387-422e29b40080?w=1920&q=80') center/cover no-repeat;
+        }
+        .glass { background: rgba(26, 54, 93, 0.85); backdrop-filter: blur(10px); }
+        .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+        .img-zoom { transition: transform 0.5s ease; }
+        .card-hover:hover .img-zoom { transform: scale(1.08); }
+        .cta-bg {
+            background: linear-gradient(to right, rgba(26,54,93,0.9), rgba(44,82,130,0.9)),
+                        url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1920&q=80') center/cover no-repeat fixed;
+        }
+    </style>
+</head>
+<body class="font-sans text-dark antialiased">
+    <nav id="navbar" class="fixed top-4 left-4 right-4 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center glass rounded-2xl">
+            <a href="#" class="font-serif text-2xl font-bold text-white">Wanderlust</a>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#destinations" class="text-white/90 hover:text-white transition-colors duration-200 font-medium">Destinations</a>
+                <a href="#features" class="text-white/90 hover:text-white transition-colors duration-200 font-medium">Why Us</a>
+                <a href="#featured" class="text-white/90 hover:text-white transition-colors duration-200 font-medium">Featured</a>
+                <a href="#testimonials" class="text-white/90 hover:text-white transition-colors duration-200 font-medium">Reviews</a>
+                <a href="#contact" class="text-white/90 hover:text-white transition-colors duration-200 font-medium">Contact</a>
+            </div>
+            <button id="mobile-menu-btn" class="md:hidden text-white">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <div id="mobile-menu" class="fixed inset-0 z-40 hidden">
+        <div class="bg-primary/95 pt-20 px-6">
+            <div class="flex flex-col gap-6 text-center">
+                <a href="#destinations" class="text-white text-xl font-medium py-2">Destinations</a>
+                <a href="#features" class="text-white text-xl font-medium py-2">Why Us</a>
+                <a href="#featured" class="text-white text-xl font-medium py-2">Featured</a>
+                <a href="#testimonials" class="text-white text-xl font-medium py-2">Reviews</a>
+                <a href="#contact" class="text-white text-xl font-medium py-2">Contact</a>
+            </div>
+        </div>
+    </div>
+
+    <section class="hero-bg min-h-screen flex flex-col justify-center items-center text-center text-white px-6">
+        <h1 class="font-serif text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight" style="text-shadow: 2px 2px 8px rgba(0,0,0,0.3);">
+            Your Dream Journey Awaits
+        </h1>
+        <p class="text-lg md:text-xl max-w-2xl mb-10 text-white/95 leading-relaxed">
+            Discover extraordinary destinations, curated experiences, and unforgettable adventures with our expert travel planning.
+        </p>
+        <a href="#destinations" class="inline-block px-10 py-4 bg-accent hover:bg-accent-hover text-white font-semibold rounded-full transition-all duration-300 cursor-pointer hover:-translate-y-0.5 hover:shadow-lg hover:shadow-accent/30">
+            Explore Destinations
+        </a>
+    </section>
+
+    <section id="destinations" class="py-24 px-6 bg-light">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-3xl md:text-5xl font-bold text-primary mb-4">Popular Destinations</h2>
+                <p class="text-slate-600 text-lg">Hand-picked locations for your next adventure</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="destination-card card-hover rounded-3xl overflow-hidden cursor-pointer relative h-[500px]">
+                    <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=800&q=80" alt="Kyoto, Japan" class="w-full h-full object-cover img-zoom">
+                    <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/80 to-transparent text-white">
+                        <h3 class="font-serif text-2xl font-semibold mb-2">Kyoto, Japan</h3>
+                        <p class="text-white/80">Starting from $1,899</p>
+                    </div>
+                </div>
+                <div class="destination-card card-hover rounded-3xl overflow-hidden cursor-pointer relative h-[500px]">
+                    <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800&q=80" alt="Bali, Indonesia" class="w-full h-full object-cover img-zoom">
+                    <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/80 to-transparent text-white">
+                        <h3 class="font-serif text-2xl font-semibold mb-2">Bali, Indonesia</h3>
+                        <p class="text-white/80">Starting from $1,499</p>
+                    </div>
+                </div>
+                <div class="destination-card card-hover rounded-3xl overflow-hidden cursor-pointer relative h-[500px]">
+                    <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=800&q=80" alt="Paris, France" class="w-full h-full object-cover img-zoom">
+                    <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/80 to-transparent text-white">
+                        <h3 class="font-serif text-2xl font-semibold mb-2">Paris, France</h3>
+                        <p class="text-white/80">Starting from $2,299</p>
+                    </div>
+                </div>
+                <div class="destination-card card-hover rounded-3xl overflow-hidden cursor-pointer relative h-[500px]">
+                    <img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?w=800&q=80" alt="Santorini, Greece" class="w-full h-full object-cover img-zoom">
+                    <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/80 to-transparent text-white">
+                        <h3 class="font-serif text-2xl font-semibold mb-2">Santorini, Greece</h3>
+                        <p class="text-white/80">Starting from $1,799</p>
+                    </div>
+                </div>
+                <div class="destination-card card-hover rounded-3xl overflow-hidden cursor-pointer relative h-[500px]">
+                    <img src="https://images.unsplash.com/photo-1518684079-3c830dcef090?w=800&q=80" alt="Dubai, UAE" class="w-full h-full object-cover img-zoom">
+                    <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/80 to-transparent text-white">
+                        <h3 class="font-serif text-2xl font-semibold mb-2">Dubai, UAE</h3>
+                        <p class="text-white/80">Starting from $2,099</p>
+                    </div>
+                </div>
+                <div class="destination-card card-hover rounded-3xl overflow-hidden cursor-pointer relative h-[500px]">
+                    <img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?w=800&q=80" alt="Maldives" class="w-full h-full object-cover img-zoom">
+                    <div class="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-black/80 to-transparent text-white">
+                        <h3 class="font-serif text-2xl font-semibold mb-2">Maldives</h3>
+                        <p class="text-white/80">Starting from $3,499</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="py-24 px-6 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-3xl md:text-5xl font-bold text-primary mb-4">Why Choose Wanderlust</h2>
+                <p class="text-slate-600 text-lg">We're dedicated to making your travel dreams come true</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+                <div class="feature-item text-center p-8 rounded-2xl hover:bg-slate-50 transition-colors duration-300 cursor-pointer">
+                    <div class="w-20 h-20 bg-gradient-to-br from-primary to-secondary rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935v5.478a6 6 0 01.914-1.926H13a2 2 0 00-1.414.586l-2.586 2.586a2 2 0 01-1.414.586H7a6 6 0 016-6m8.47 5.47a6 6 0 01-1.926.914V19a2 2 0 11-4 0v-1a6 6 0 011.926-1.914"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-primary mb-3">Expert Planning</h3>
+                    <p class="text-slate-500 leading-relaxed">Our travel specialists craft personalized itineraries based on your preferences and interests.</p>
+                </div>
+                <div class="feature-item text-center p-8 rounded-2xl hover:bg-slate-50 transition-colors duration-300 cursor-pointer">
+                    <div class="w-20 h-20 bg-gradient-to-br from-primary to-secondary rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-primary mb-3">Premium Stays</h3>
+                    <p class="text-slate-500 leading-relaxed">Hand-selected hotels and resorts that meet our high standards for comfort and location.</p>
+                </div>
+                <div class="feature-item text-center p-8 rounded-2xl hover:bg-slate-50 transition-colors duration-300 cursor-pointer">
+                    <div class="w-20 h-20 bg-gradient-to-br from-primary to-secondary rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-primary mb-3">24/7 Support</h3>
+                    <p class="text-slate-500 leading-relaxed">Travel with confidence knowing our team is always available to assist you anywhere.</p>
+                </div>
+                <div class="feature-item text-center p-8 rounded-2xl hover:bg-slate-50 transition-colors duration-300 cursor-pointer">
+                    <div class="w-20 h-20 bg-gradient-to-br from-primary to-secondary rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-primary mb-3">Best Prices</h3>
+                    <p class="text-slate-500 leading-relaxed">Exclusive deals and packages that ensure you get the most value for your investment.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="featured" class="py-24 px-6 bg-primary">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+            <div class="rounded-3xl overflow-hidden h-[500px]">
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1000&q=80" alt="Maldives Beach Resort" class="w-full h-full object-cover">
+            </div>
+            <div class="text-white">
+                <h2 class="font-serif text-3xl md:text-5xl font-bold mb-6">Maldives Paradise Escape</h2>
+                <p class="text-white/90 text-lg leading-relaxed mb-8">
+                    Experience the ultimate tropical retreat with crystal-clear waters, pristine white beaches, and world-class amenities. This 7-night package includes luxury over-water villa accommodation, daily breakfast, sunset dolphin cruise, and spa treatments.
+                </p>
+                <div class="flex gap-10 mb-8">
+                    <div class="text-center">
+                        <span class="block text-4xl font-bold text-accent">7</span>
+                        <span class="text-white/70 text-sm">Nights</span>
+                    </div>
+                    <div class="text-center">
+                        <span class="block text-4xl font-bold text-accent">5</span>
+                        <span class="text-white/70 text-sm">Star Resort</span>
+                    </div>
+                    <div class="text-center">
+                        <span class="block text-4xl font-bold text-accent">3</span>
+                        <span class="text-white/70 text-sm">Excursions</span>
+                    </div>
+                </div>
+                <a href="#" class="inline-block px-10 py-4 border-2 border-white text-white font-semibold rounded-full hover:bg-white hover:text-primary transition-all duration-300 cursor-pointer">
+                    View Details
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="py-24 px-6 bg-light">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-3xl md:text-5xl font-bold text-primary mb-4">What Travelers Say</h2>
+                <p class="text-slate-600 text-lg">Real experiences from our happy customers</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300">
+                    <p class="text-slate-600 text-lg leading-relaxed mb-6 italic">
+                        "Wanderlust created the perfect honeymoon experience. Every detail was thoughtfully planned, from the private dinner on the beach to the couples spa day. We couldn't have asked for better service."
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Sarah M." class="w-14 h-14 rounded-full object-cover">
+                        <span class="font-semibold text-primary">Sarah & Michael, New York</span>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300">
+                    <p class="text-slate-600 text-lg leading-relaxed mb-6 italic">
+                        "The Japan trip they arranged exceeded all expectations. The ryokan stays, hidden temples, and local guides made us feel like true insiders. This team truly understands authentic travel."
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="James T." class="w-14 h-14 rounded-full object-cover">
+                        <span class="font-semibold text-primary">James Thompson, London</span>
+                    </div>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300">
+                    <p class="text-slate-600 text-lg leading-relaxed mb-6 italic">
+                        "We've used Wanderlust for three family vacations now. Their attention to our kids' interests while balancing adult time made for stress-free, memorable trips every single time."
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="Emily R." class="w-14 h-14 rounded-full object-cover">
+                        <span class="font-semibold text-primary">Emily Rodriguez, Toronto</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="cta-bg py-24 px-6 text-center text-white">
+        <h2 class="font-serif text-3xl md:text-5xl font-bold mb-5">Ready to Start Your Journey?</h2>
+        <p class="text-white/90 text-lg max-w-2xl mx-auto mb-10">
+            Subscribe to our newsletter for exclusive offers and travel inspiration delivered to your inbox.
+        </p>
+        <form class="max-w-md mx-auto flex flex-col sm:flex-row gap-3" onsubmit="event.preventDefault(); alert('Thank you for subscribing!');">
+            <input type="email" placeholder="Enter your email address" required class="flex-1 px-6 py-4 rounded-full text-dark outline-none focus:ring-2 focus:ring-accent">
+            <button type="submit" class="px-8 py-4 bg-accent hover:bg-accent-hover font-semibold rounded-full transition-colors duration-300 cursor-pointer">
+                Subscribe
+            </button>
+        </form>
+    </section>
+
+    <footer class="bg-dark text-white py-16 px-6">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+            <div>
+                <h3 class="font-serif text-2xl font-bold mb-5">Wanderlust</h3>
+                <p class="text-slate-400 leading-relaxed">
+                    Crafting extraordinary journeys since 2010. We're passionate about creating transformative travel experiences that expand horizons and create lasting memories.
+                </p>
+            </div>
+            <div>
+                <h4 class="font-semibold text-lg mb-5">Company</h4>
+                <div class="flex flex-col gap-3">
+                    <a href="#" class="text-slate-400 hover:text-accent transition-colors duration-200">About Us</a>
+                    <a href="#" class="text-slate-400 hover:text-accent transition-colors duration-200">Careers</a>
+                    <a href="#" class="text-slate-400 hover:text-accent transition-colors duration-200">Press</a>
+                    <a href="#" class="text-slate-400 hover:text-accent transition-colors duration-200">Blog</a>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-semibold text-lg mb-5">Support</h4>
+                <div class="flex flex-col gap-3">
+                    <a href="#" class="text-slate-400 hover:text-accent transition-colors duration-200">Help Center</a>
+                    <a href="#" class="text-slate-400 hover:text-accent transition-colors duration-200">Travel Insurance</a>
+                    <a href="#" class="text-slate-400 hover:text-accent transition-colors duration-200">Cancellation Policy</a>
+                    <a href="#" class="text-slate-400 hover:text-accent transition-colors duration-200">FAQs</a>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-semibold text-lg mb-5">Connect</h4>
+                <div class="flex flex-col gap-3">
+                    <a href="#" class="text-slate-400 hover:text-accent transition-colors duration-200">Instagram</a>
+                    <a href="#" class="text-slate-400 hover:text-accent transition-colors duration-200">Facebook</a>
+                    <a href="#" class="text-slate-400 hover:text-accent transition-colors duration-200">Twitter</a>
+                    <a href="#" class="text-slate-400 hover:text-accent transition-colors duration-200">YouTube</a>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto pt-8 border-t border-slate-800 text-center text-slate-500">
+            <p>© 2026 Wanderlust Travels. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const navbar = document.getElementById('navbar');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('shadow-lg');
+            } else {
+                navbar.classList.remove('shadow-lg');
+            }
+        });
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
